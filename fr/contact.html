@@ -112,11 +112,7 @@
 document.getElementById('contact-form').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target,v=function(n){return f.elements[n].value.trim()};
-  var text='Nom : '+v('name')+'
-Email: '+v('email')+(v('subject')?'
-Subject: '+v('subject'):'')+'
-
-'+v('message');
+  var text='Nom : '+v('name')+'\nEmail: '+v('email')+(v('subject')?'\nObjet : '+v('subject'):'')+'\n\n'+v('message');
   if(e.submitter&&e.submitter.value==='email'){
     location.href='mailto:sxmtradewinds@gmail.com?subject='+encodeURIComponent(v('subject')||'Demande depuis le site web')+'&body='+encodeURIComponent(text);
   }else{
